@@ -5,6 +5,7 @@
 <meta name="theme-color" content="#0c101b">
 <title>Share Display — แชร์หน้าจอสด</title>
 <link rel="stylesheet" href="/style.css">
+<script src="/vendor/peerjs.min.js"></script>
 <script type="module" src="/app.js"></script>
 <script type="module" src="/ui.js"></script>
 </head>
@@ -74,12 +75,12 @@
 <div id="placeholder" class="stage-placeholder"><span class="empty-icon"><svg class="icon " aria-hidden="true"><use href="#i-screen"></use></svg></span><span>รอภาพสดจากผู้แชร์</span></div>
 <div class="stage-controls"><button class="btn glass" id="mute"><svg class="icon " aria-hidden="true"><use href="#i-volume"></use></svg> <span>เปิดเสียง</span></button><button class="btn glass" id="fullscreen"><svg class="icon " aria-hidden="true"><use href="#i-expand"></use></svg> <span>เต็มจอ</span></button></div>
 </div>
-<p id="stats" class="readout"></p>
+<p id="stats" class="readout"></p><button class="btn secondary" id="retryViewer" hidden>ลองเชื่อมต่อใหม่</button>
 </section>
 <section id="test" hidden>
 <div class="page-heading"><div><div class="eyebrow"><span class="eyebrow-line"></span> PERFORMANCE</div><h1>ทดสอบ FPS</h1><p class="subhead">วัด WebRTC ด้วยภาพจำลอง 20 วินาทีในเบราว์เซอร์นี้</p></div></div>
 <div class="panel test-panel"><div class="test-media"><div><span class="media-label">ภาพต้นทาง</span><canvas id="canvas" width="1920" height="1080"></canvas></div><div><span class="media-label">ภาพที่รับ</span><video id="testVideo" autoplay muted playsinline></video></div></div>
-<button class="btn primary" id="runTest"><svg class="icon " aria-hidden="true"><use href="#i-play"></use></svg> เริ่มทดสอบ</button><pre id="testResult" role="status">ผลการทดสอบจะแสดงที่นี่</pre></div>
+<div class="hero-actions"><button class="btn secondary" id="checkPeer">ทดสอบการเชื่อมต่อ</button></div><p class="readout" id="peerResult" role="status"></p><button class="btn primary" id="runTest"><svg class="icon " aria-hidden="true"><use href="#i-play"></use></svg> เริ่มทดสอบ</button><pre id="testResult" role="status">ผลการทดสอบจะแสดงที่นี่</pre></div>
 </section>
 </main>
 <footer class="footer"><span>Share Display</span><span>Live screen sharing</span></footer>
