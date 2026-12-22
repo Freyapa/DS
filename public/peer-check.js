@@ -1,10 +1,11 @@
+import {qualityProfile,applyVideoQuality} from './quality.js';
 export async function checkConnection(){
  if(!window.Peer) throw new Error('โหลดส่วนเชื่อมต่อไม่สำเร็จ');
  const a=new window.Peer(),b=new window.Peer();
- const canvas=document.createElement('canvas');canvas.width=640;canvas.height=360;
+ const canvas=document.createElement('canvas');canvas.width=1920;canvas.height=1080;
  const ctx=canvas.getContext('2d');let n=0,stage='รอ PeerJS Cloud';
- const draw=()=>{ctx.fillStyle='#574e92';ctx.fillRect(0,0,640,360);ctx.fillStyle='#7de1cd';ctx.fillRect((n++*7)%600,140,40,40);};
- draw();const interval=setInterval(draw,16),stream=canvas.captureStream(30);
+ const draw=()=>{ctx.fillStyle='#574e92';ctx.fillRect(0,0,1920,1080);ctx.fillStyle='#7de1cd';ctx.fillRect((n++*17)%1800,440,120,120);};
+ draw();const interval=setInterval(draw,16),stream=canvas.captureStream(60);
  const video=document.getElementById('testVideo');let media=null,link=null,timeout;
  try{
   return await new Promise((resolve,reject)=>{
@@ -21,18 +22,20 @@ export async function checkConnection(){
    b.on('open',id=>{bid=id;connect();});
    a.on('connection',c=>{
     link=c;
-    c.on('open',()=>{stage='ส่งภาพ WebRTC';media=a.call(c.peer,stream);media?.on('error',fail);});
+    c.on('open',()=>{stage='ส่งภาพ WebRTC';stream.getVideoTracks()[0].contentHint='detail';media=a.call(c.peer,stream);media?.on('error',fail);
+     const pc=media?.peerConnection;
+     if(pc){const tune=()=>applyVideoQuality(pc,qualityProfile('sharp',1080,60)).catch(()=>{});pc.addEventListener('connectionstatechange',()=>{if(pc.connectionState==='connected')tune();});setTimeout(tune,800);}});
    });
    b.on('call',c=>{
     c.on('error',fail);c.answer();
     c.on('stream',async s=>{
      stage='อ่านเฟรมภาพ';video.srcObject=s;await video.play().catch(()=>{});
      try{
-      await new Promise(r=>setTimeout(r,2500));
-      const report=await c.peerConnection.getStats();let frames=0;
-      report.forEach(v=>{if(v.type==='inbound-rtp'&&(v.kind||v.mediaType)==='video')frames=v.framesDecoded||0;});
+      await new Promise(r=>setTimeout(r,6000));
+      const report=await c.peerConnection.getStats();let frames=0,width=0,height=0;
+      report.forEach(v=>{if(v.type==='inbound-rtp'&&(v.kind||v.mediaType)==='video'){frames=v.framesDecoded||0;width=v.frameWidth||0;height=v.frameHeight||0;}});
       clearTimeout(timeout);
-      if(frames>0)resolve('เชื่อมต่อสำเร็จ รับภาพจำลองได้ '+frames+' เฟรม');
+      if(frames>0)resolve('เชื่อมต่อสำเร็จ รับภาพจำลองได้ '+frames+' เฟรม · '+width+' × '+height);
       else reject(new Error('เชื่อมต่อแล้วแต่ยังไม่พบเฟรมภาพ'));
      }catch{fail();}
     });

@@ -1,14 +1,15 @@
 import {FrameMeter} from './rtc.js';
+import {qualityProfile,applyVideoQuality,RateMeter,limitationLabel} from './quality.js';
 const $=id=>document.getElementById(id);
 const route=['host','viewer','test'].includes(location.pathname.slice(1))?location.pathname.slice(1):'home';
 $(route).hidden=false;
-let stream=null, peer=null, call=null, channel=null, active=false, deadline=null;
-const meter=new FrameMeter();
+let stream=null, peer=null, call=null, channel=null, active=false, deadline=null, quality=null;
+const meter=new FrameMeter(),rates=new RateMeter();
 const iceServers=[{urls:'stun:stun.l.google.com:19302'}];
 function label(text){if(route==='host')$('status').textContent=text;else if(route==='viewer')$('viewerStatus').textContent=text;}
 function closeMedia(){
  const c=call,d=channel;call=null;channel=null;
- c?.close();d?.close();meter.reset();
+ c?.close();d?.close();meter.reset();rates.reset();
  if(route==='viewer'){$('remote').srcObject=null;$('placeholder').hidden=false;$('stats').textContent='';}
 }
 function closePeer(){
@@ -56,16 +57,16 @@ function makePeer(){
 }
 function tuneVideo(c){
  const pc=c.peerConnection;
- if(!pc)return;
- for(const sender of pc.getSenders()){
-  if(sender.track?.kind!=='video')continue;
-  const p=sender.getParameters();
-  if(p.encodings?.length){
-   p.degradationPreference='maintain-framerate';
-   p.encodings[0].maxBitrate=12000000;p.encodings[0].scaleResolutionDownBy=1;
-   sender.setParameters(p).catch(()=>{});
-  }
- }
+ if(!pc||!quality)return;
+ let applying=false;
+ const apply=async()=>{
+  if(call!==c||applying)return;
+  applying=true;
+  try{await applyVideoQuality(pc,quality);}finally{applying=false;}
+ };
+ pc.addEventListener('signalingstatechange',()=>{if(pc.signalingState==='stable')apply();});
+ pc.addEventListener('connectionstatechange',()=>{if(pc.connectionState==='connected')apply();});
+ for(const delay of [0,800,2500,6000])setTimeout(apply,delay);
 }
 if(route==='host'){
  $('start').onclick=async()=>{
@@ -74,8 +75,9 @@ if(route==='host'){
   $('start').disabled=true;
   try{
    const h=Number($('resolution').value),fps=Number($('fps').value);
-   stream=await navigator.mediaDevices.getDisplayMedia({video:{width:{ideal:h===1080?1920:1280},height:{ideal:h},frameRate:{ideal:fps,max:fps}},audio:$('audio').checked});
-   stream.getVideoTracks()[0].contentHint='motion';
+   quality=qualityProfile($('qualityMode').value,h,fps);
+   stream=await navigator.mediaDevices.getDisplayMedia({video:{height:{ideal:h},frameRate:{ideal:fps,max:fps}},audio:$('audio').checked});
+   stream.getVideoTracks()[0].contentHint=quality.hint;
    stream.getVideoTracks()[0].onended=stopHost;
    $('preview').srcObject=stream;$('preview').hidden=false;$('stop').disabled=false;
    active=true;label('กำลังเชื่อมต่อบริการ');
@@ -143,9 +145,9 @@ setInterval(async()=>{
   const report=await pc.getStats();
   if(route==='viewer'){
    const s=meter.sample(report);
-   if(s)$('stats').textContent=Math.round(s.fps)+' FPS เฉลี่ย · '+(s.width||'–')+' × '+(s.height||'–')+' · เฟรมที่ทิ้ง '+s.dropped;
+   if(s){let mbps=null;report.forEach(v=>{if(v.type==='inbound-rtp'&&(v.kind||v.mediaType)==='video')mbps=rates.sample(v,'bytesReceived');});$('stats').textContent=Math.round(s.fps)+' FPS เฉลี่ย · '+(s.width||'–')+' × '+(s.height||'–')+' · '+(mbps===null?'–':mbps.toFixed(1))+' Mbps · เฟรมที่ทิ้ง '+s.dropped;}
   }else if(route==='host'){
-   report.forEach(s=>{if(s.type==='outbound-rtp'&&(s.kind||s.mediaType)==='video')$('hostStats').textContent='ส่ง '+(s.framesPerSecond??'–')+' FPS · '+(s.frameWidth||'–')+' × '+(s.frameHeight||'–');});
+   report.forEach(s=>{if(s.type==='outbound-rtp'&&(s.kind||s.mediaType)==='video'){const capture=stream?.getVideoTracks()[0]?.getSettings()||{},mbps=rates.sample(s,'bytesSent');$('hostStats').textContent='ต้นทาง '+(capture.width||'–')+' × '+(capture.height||'–')+' · ส่ง '+(s.frameWidth||'–')+' × '+(s.frameHeight||'–')+' · '+(s.framesPerSecond??'–')+' FPS · '+(mbps===null?'–':mbps.toFixed(1))+' Mbps · จำกัดโดย '+limitationLabel(s.qualityLimitationReason);}});
   }
  }catch{}
 },2000);
