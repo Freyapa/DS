@@ -1,0 +1,16 @@
+{
+  "rewrites": [
+    {
+      "source": "/host",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/viewer",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/test",
+      "destination": "/index.html"
+    }
+  ]
+}
