@@ -13,20 +13,11 @@
 <svg xmlns="http://www.w3.org/2000/svg" class="sprite" aria-hidden="true"><symbol id="i-screen" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></symbol><symbol id="i-broadcast" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="2"/><path d="M8.5 8.5a5 5 0 0 0 0 7m7-7a5 5 0 0 1 0 7M5.5 5.5a9 9 0 0 0 0 13m13-13a9 9 0 0 1 0 13"/></symbol><symbol id="i-eye" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-6.5 10-6.5S22 12 22 12s-3.5 6.5-10 6.5S2 12 2 12Z"/><circle cx="12" cy="12" r="2.7"/></symbol><symbol id="i-chart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V5m0 14h16M8 15l4-5 3 3 5-7"/></symbol><symbol id="i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"/></symbol><symbol id="i-expand" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5"/></symbol><symbol id="i-volume" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9h4l5-4v14l-5-4H3zM15 9a4 4 0 0 1 0 6m2-9a8 8 0 0 1 0 12"/></symbol><symbol id="i-link" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m10 13 4-4m-6 6-1 1a3.5 3.5 0 0 1-5-5l4-4a3.5 3.5 0 0 1 5 0m2 2 1-1a3.5 3.5 0 0 1 5 5l-4 4a3.5 3.5 0 0 1-5 0"/></symbol><symbol id="i-play" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m8 5 12 7-12 7z"/></symbol><symbol id="i-stop" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="6" width="12" height="12" rx="2"/></symbol><symbol id="i-sliders" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h9m4 0h3M4 17h3m4 0h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></symbol></svg>
 <header class="topbar"><div class="topbar-inner">
 <a class="brand" href="/"><span class="brand-mark"><svg class="icon " aria-hidden="true"><use href="#i-screen"></use></svg></span><span>Share Display</span></a>
-<nav class="topnav" aria-label="เมนูหลัก">
-<a href="/host" data-route="host">ผู้แชร์</a><a href="/viewer" data-route="viewer">ผู้ชม</a><a href="/test" data-route="test">ทดสอบ FPS</a>
-</nav>
-<span class="mode-badge"><span></span> 1 ต่อ 1</span>
+
 </div></header>
 <main class="shell">
 <section id="home" hidden>
-<div class="hero">
-<div class="hero-copy">
-<div class="eyebrow"><span class="eyebrow-line"></span> LIVE SCREEN SHARING</div>
-<h1>แชร์หน้าจอสด<br><span class="gradient-text">ภาพชัดทุกจังหวะ</span></h1>
-<p class="lead">แชร์ภาพและเสียงแบบเรียลไทม์กับผู้ชมหนึ่งคน เปิดเว็บ เลือกหน้าจอ แล้วเริ่มแชร์ได้เลย</p>
-<div class="hero-actions"><a class="btn primary" href="/host"><svg class="icon " aria-hidden="true"><use href="#i-broadcast"></use></svg> เริ่มแชร์หน้าจอ <svg class="icon arrow" aria-hidden="true"><use href="#i-arrow"></use></svg></a><a class="btn secondary" href="/viewer"><svg class="icon " aria-hidden="true"><use href="#i-eye"></use></svg> เข้าชม</a></div>
-</div>
+<h1 class="sr-only">Share Display</h1>
 <div class="hero-art" aria-hidden="true"><div class="art-grid"></div><svg class="hero-illustration" viewBox="0 0 560 380" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
 <defs>
  <linearGradient id="frame" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#72758d"/><stop offset=".48" stop-color="#34374c"/><stop offset="1" stop-color="#191c2b"/></linearGradient>
@@ -41,12 +32,7 @@
 <g clip-path="url(#clip)" fill="none" stroke="url(#wave)" stroke-width="1.35" opacity=".83"><path d="M92 112 C 170 65, 203 275, 305 183 S 440 106, 494 145" /><path d="M92 117 C 170 71, 203 272, 305 186 S 440 111, 494 150" /><path d="M92 122 C 170 77, 203 269, 305 189 S 440 116, 494 155" /><path d="M92 127 C 170 83, 203 266, 305 192 S 440 121, 494 160" /><path d="M92 132 C 170 89, 203 263, 305 195 S 440 126, 494 165" /><path d="M92 137 C 170 95, 203 260, 305 198 S 440 131, 494 170" /><path d="M92 142 C 170 101, 203 257, 305 201 S 440 136, 494 175" /><path d="M92 147 C 170 107, 203 254, 305 204 S 440 141, 494 180" /><path d="M92 152 C 170 113, 203 251, 305 207 S 440 146, 494 185" /><path d="M92 157 C 170 119, 203 248, 305 210 S 440 151, 494 190" /><path d="M92 162 C 170 125, 203 245, 305 213 S 440 156, 494 195" /><path d="M92 167 C 170 131, 203 242, 305 216 S 440 161, 494 200" /><path d="M92 172 C 170 137, 203 239, 305 219 S 440 166, 494 205" /><path d="M92 177 C 170 143, 203 236, 305 222 S 440 171, 494 210" /><path d="M92 182 C 170 149, 203 233, 305 225 S 440 176, 494 215" /><path d="M92 187 C 170 155, 203 230, 305 228 S 440 181, 494 220" /><path d="M92 192 C 170 161, 203 227, 305 231 S 440 186, 494 225" /><path d="M92 197 C 170 167, 203 224, 305 234 S 440 191, 494 230" /><path d="M92 202 C 170 173, 203 221, 305 237 S 440 196, 494 235" /><path d="M92 207 C 170 179, 203 218, 305 240 S 440 201, 494 240" /><path d="M92 212 C 170 185, 203 215, 305 243 S 440 206, 494 245" /><path d="M92 217 C 170 191, 203 212, 305 246 S 440 211, 494 250" /><path d="M92 222 C 170 197, 203 209, 305 249 S 440 216, 494 255" /><path d="M92 227 C 170 203, 203 206, 305 252 S 440 221, 494 260" /></g>
 <circle cx="280" cy="300" r="2" fill="#a9a0db"/>
 </svg><div class="art-caption"><span class="caption-dot"></span> WebRTC <span class="caption-divider"></span> Live display</div></div>
-</div>
-<div class="feature-grid">
-<article class="feature"><span class="feature-icon"><svg class="icon " aria-hidden="true"><use href="#i-broadcast"></use></svg></span><h2>แชร์แบบสด</h2><p>ส่งภาพและเสียงผ่าน WebRTC ระหว่างเบราว์เซอร์</p></article>
-<article class="feature"><span class="feature-icon"><svg class="icon " aria-hidden="true"><use href="#i-screen"></use></svg></span><h2>เต็มพื้นที่จอ</h2><p>รับชมเต็มจอพร้อมรักษาสัดส่วนภาพบนทุกขนาดจอ</p></article>
-<article class="feature"><span class="feature-icon"><svg class="icon " aria-hidden="true"><use href="#i-chart"></use></svg></span><h2>ดูคุณภาพภาพ</h2><p>ตรวจ FPS และความละเอียดที่รับได้ระหว่างชม</p></article>
-</div>
+<div class="home-actions"><a class="btn primary" href="/host">เริ่มแชร์หน้าจอ</a><a class="btn secondary" href="/viewer">เข้าชม</a></div>
 </section>
 <section id="host" hidden>
 <div class="page-heading"><div><div class="eyebrow"><span class="eyebrow-line"></span> HOST STUDIO</div><h1>ผู้แชร์หน้าจอ</h1><p class="subhead">ตั้งค่าภาพและเริ่มแชร์หน้าจอของคุณ</p></div></div>

@@ -1,5 +1,5 @@
 const route=location.pathname.slice(1);
-document.querySelectorAll('[data-route]').forEach(a=>{if(a.dataset.route===route)a.setAttribute('aria-current','page');});
+document.body.classList.toggle('home-page',route==='');
 for(const pill of document.querySelectorAll('.status-pill')){
  const label=pill.querySelector('[role="status"]');
  if(!label)continue;
