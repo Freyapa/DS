@@ -10,9 +10,13 @@ class Connection extends EventEmitter {
 test('viewers have independent calls and disconnect independently',()=>{
  const counts=[],sessions=new BroadcastSessions(n=>counts.push(n));
  const a=new Connection('a'),b=new Connection('b'),ca=new Connection('a'),cb=new Connection('b');
- sessions.add(a,()=>ca);sessions.add(b,()=>cb);a.emit('open');b.emit('open');
+ sessions.add(a,()=>ca);sessions.add(b,()=>cb);
  assert.equal(sessions.calls().length,2);
- a.close();assert.equal(ca.closed,true);assert.equal(cb.closed,false);
+ a.emit('open');b.emit('open');
+ assert.equal(a.closed,true);assert.equal(b.closed,true);
+ assert.equal(ca.closed,false);assert.equal(cb.closed,false);
+ assert.equal(sessions.calls().length,2);
+ ca.close();assert.equal(ca.closed,true);assert.equal(cb.closed,false);
  assert.equal(sessions.hasCall(cb),true);
  sessions.closeAll();assert.equal(b.closed,true);assert.equal(cb.closed,true);
  assert.equal(counts.at(-1),0);
@@ -24,5 +28,5 @@ test('failed calls and duplicate peers do not interrupt other viewers',()=>{
  assert.equal(duplicate.closed,true);
  const b=new Connection('b');sessions.add(b,()=>null);b.emit('open');
  assert.equal(b.closed,true);assert.equal(sessions.hasCall(call),true);
- call.emit('error',new Error('failed'));assert.equal(a.closed,true);
+ call.emit('error',new Error('failed'));assert.equal(call.closed,true);
 });

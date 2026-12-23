@@ -47,8 +47,9 @@ function watchCall(c){
 function makePeer(){
  const p=new window.Peer({config:{iceServers}});
  peer=p;
- p.on('error',()=>{
+ p.on('error',err=>{
   if(peer!==p)return;
+  if(route==='host'&&err?.type==='peer-unavailable')return;
   if(route==='viewer')viewerFailed('เชื่อมต่อไม่สำเร็จ กรุณาลองใหม่');
   else {stopHost();label('บริการเชื่อมต่อไม่พร้อม กรุณาลองใหม่');}
  });
@@ -116,8 +117,8 @@ function startViewer(){
  p.on('open',()=>{
   if(peer!==p||!active)return;
   const c=p.connect(target,{reliable:true});channel=c;
-  c.on('close',()=>{if(channel===c) viewerFailed('ผู้แชร์หยุดแชร์หรือการเชื่อมต่อขาดหาย');});
-  c.on('error',()=>{if(channel===c)viewerFailed('เชื่อมต่อผู้แชร์ไม่สำเร็จ');});
+  c.on('close',()=>{if(channel===c)channel=null;});
+  c.on('error',()=>{if(channel===c)channel=null;});
  });
  p.on('call',c=>{
   if(!active||c.peer!==target||call){c.close();return;}
