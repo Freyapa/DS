@@ -21,3 +21,18 @@ test('bitrate uses elapsed milliseconds and byte differences',()=>{
  assert.equal(m.sample({id:'v',timestamp:2000,bytesReceived:126000},'bytesReceived'),1);
  assert.equal(limitationLabel('bandwidth'),'แบนด์วิดท์');
 });
+
+test('high resolution and frame rate profiles scale the bitrate ceiling',()=>{
+ const hd=qualityProfile('sharp',1080,60),qhd=qualityProfile('sharp',1440,120),uhd=qualityProfile('motion',2160,144);
+ assert.equal(qhd.fps,120);assert.ok(qhd.maxBitrate>hd.maxBitrate);
+ assert.equal(uhd.fps,144);assert.equal(uhd.preference,'maintain-framerate');
+ assert.ok(uhd.maxBitrate>qhd.maxBitrate&&uhd.maxBitrate<=120000000);
+});
+test('sender retries with frame rate when preference is unsupported',async()=>{
+ const attempts=[];
+ const sender={track:{kind:'video'},getParameters:()=>({encodings:[{}]}),setParameters:async p=>{
+  attempts.push(p);if(p.degradationPreference)throw Error('unsupported');
+ }};
+ assert.equal(await applyVideoQuality({signalingState:'stable',getSenders:()=>[sender]},qualityProfile('motion',2160,144)),true);
+ assert.equal(attempts[1].encodings[0].maxFramerate,144);
+});

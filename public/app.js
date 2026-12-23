@@ -81,7 +81,7 @@ if(route==='host'){
   try{
    const h=Number($('resolution').value),fps=Number($('fps').value);
    quality=qualityProfile($('qualityMode').value,h,fps);
-   stream=await navigator.mediaDevices.getDisplayMedia({video:{height:{ideal:h},frameRate:{ideal:fps,max:fps}},audio:$('audio').checked});
+   stream=await navigator.mediaDevices.getDisplayMedia({video:{width:{ideal:Math.round(h*16/9)},height:{ideal:h},frameRate:{ideal:fps,max:fps}},audio:$('audio').checked});
    stream.getVideoTracks()[0].contentHint=quality.hint;
    stream.getVideoTracks()[0].onended=stopHost;
    $('preview').srcObject=stream;$('preview').hidden=false;$('stop').disabled=false;
@@ -149,7 +149,8 @@ setInterval(async()=>{
     }});
    }catch{}
   }
-  if($('hostStats'))$('hostStats').textContent=active ? 'ผู้ชม '+sessions.calls().length+' คน'+(video?' · '+(video.frameWidth||'–')+' × '+(video.frameHeight||'–')+' · '+(video.framesPerSecond??'–')+' FPS':'')+(hasRate?' · '+total.toFixed(1)+' Mbps':'') : '';
+  const capture=stream?.getVideoTracks()[0]?.getSettings()||{};
+  if($('hostStats'))$('hostStats').textContent=active ? 'ต้นทาง '+(capture.width||'–')+' × '+(capture.height||'–')+' · '+(capture.frameRate??'–')+' FPS · ' + 'ผู้ชม '+sessions.calls().length+' คน'+(video?' · '+(video.frameWidth||'–')+' × '+(video.frameHeight||'–')+' · '+(video.framesPerSecond??'–')+' FPS':'')+(hasRate?' · '+total.toFixed(1)+' Mbps':'') : '';
   return;
  }
  const pc=call?.peerConnection;

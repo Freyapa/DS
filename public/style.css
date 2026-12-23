@@ -119,3 +119,5 @@ pre{white-space:pre-wrap;overflow-wrap:anywhere;font:14px/1.6 system-ui,Tahoma,s
 .viewer-player.mini-player .stage-controls{justify-content:center;padding:6px;gap:4px}
 .viewer-player.mini-player .stage-controls .btn{min-height:40px;padding:6px 8px;font-size:12px}
 @media(max-width:600px){.viewer-player .stage-controls{justify-content:center;gap:8px}.viewer-player .stage-controls .btn{padding:8px 10px;font-size:13px}}
+
+.quality-note{font-size:12px;color:var(--muted);line-height:1.5;margin:0 0 12px}
