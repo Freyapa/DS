@@ -53,10 +53,13 @@
 <section id="viewer" hidden>
 <div class="page-heading"><div><div class="eyebrow"><span class="eyebrow-line"></span> VIEWER</div><h1>รับชมหน้าจอ</h1></div>
 <span class="status-pill"><span class="status-dot"></span><span id="viewerStatus" role="status">รอผู้แชร์</span></span></div>
+<div id="viewerPlayer" class="viewer-player">
 <div id="stage" class="viewer-stage">
 <video id="remote" autoplay playsinline muted></video>
 <div id="placeholder" class="stage-placeholder"><span class="empty-icon"><svg class="icon " aria-hidden="true"><use href="#i-screen"></use></svg></span><span>รอภาพสดจากผู้แชร์</span></div>
+</div>
 <div class="stage-controls"><button class="btn glass" id="mute"><svg class="icon " aria-hidden="true"><use href="#i-volume"></use></svg> <span>เปิดเสียง</span></button><button class="btn glass" id="fullscreen"><svg class="icon " aria-hidden="true"><use href="#i-expand"></use></svg> <span>เต็มจอ</span></button><button class="btn glass" id="mini" aria-pressed="false" disabled>จอเล็ก</button></div>
+
 </div>
 <div id="miniSpacer" hidden></div>
 <p id="stats" class="readout"></p><button class="btn secondary" id="installApp" hidden>ติดตั้งเว็บแอป</button><p class="readout" id="installHelp" hidden>บน iPhone หรือ iPad ให้กดแชร์ แล้วเลือกเพิ่มไปยังหน้าจอโฮม</p><button class="btn secondary" id="retryViewer" hidden>ลองเชื่อมต่อใหม่</button>

@@ -134,7 +134,7 @@ function startViewer(){
 if(route==='viewer'){
  startViewer();$('retryViewer').onclick=startViewer;
  $('mute').onclick=()=>{const v=$('remote');v.muted=!v.muted;if(!v.muted)v.play().catch(()=>{});$('mute').querySelector('span').textContent=v.muted?'เปิดเสียง':'ปิดเสียง';};
- $('fullscreen').onclick=()=>{if(document.fullscreenElement)document.exitFullscreen();else if($('stage').requestFullscreen)$('stage').requestFullscreen().catch(()=>{});else $('remote').webkitEnterFullscreen?.();};
+ $('fullscreen').onclick=()=>{if(document.fullscreenElement)document.exitFullscreen();else if($('viewerPlayer').requestFullscreen)$('viewerPlayer').requestFullscreen().catch(()=>{});else $('remote').webkitEnterFullscreen?.();};
 }
 setInterval(async()=>{
  if(route==='host'){

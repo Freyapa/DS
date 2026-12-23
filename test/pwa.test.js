@@ -17,3 +17,13 @@ test('viewer has mini player and install controls',()=>{
  for(const id of ['mini','miniSpacer','installApp'])assert.ok(html.includes('id="'+id+'"'));
  assert.ok(html.includes('rel="manifest"'));
 });
+
+test('viewer controls sit outside the video stage and launches preserve target URLs',()=>{
+ const html=read('index.html').toString();
+ const stage=html.indexOf('id="stage"'),controls=html.indexOf('<div class="stage-controls"',stage);
+ assert.ok(stage>=0&&controls>stage);
+ assert.ok(html.slice(stage,controls).trimEnd().endsWith('</div>'));
+ const manifest=JSON.parse(read('manifest.webmanifest'));
+ assert.equal(manifest.scope,'/');
+ assert.equal(manifest.launch_handler.client_mode,'navigate-new');
+});

@@ -13,7 +13,7 @@ install?.addEventListener('click',async()=>{
 });
 showInstall();
 if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('/sw.js').catch(()=>{}));
-const video=$('remote'),stage=$('stage'),mini=$('mini'),spacer=$('miniSpacer');
+const video=$('remote'),stage=$('viewerPlayer'),mini=$('mini'),spacer=$('miniSpacer');
 if(video&&stage&&mini&&spacer){
  const normal='\u0e08\u0e2d\u0e40\u0e25\u0e47\u0e01',restore='\u0e01\u0e25\u0e31\u0e1a\u0e2b\u0e19\u0e49\u0e32\u0e1b\u0e01\u0e15\u0e34';
  const setMini=on=>{
@@ -38,4 +38,14 @@ if(video&&stage&&mini&&spacer){
   if(document.fullscreenElement===stage){try{await document.exitFullscreen();}catch{}}
   setMini(true);
  });
+}
+
+if(stage&&$('fullscreen')){
+ const full=$('fullscreen'),caption=full.querySelector('span');
+ const syncFull=()=>{
+  if(document.fullscreenElement===stage)stage.classList.remove('mini-player');
+  if(spacer&&!stage.classList.contains('mini-player'))spacer.hidden=true;
+  if(caption)caption.textContent=document.fullscreenElement===stage?'ออกเต็มจอ':'เต็มจอ';
+ };
+ document.addEventListener('fullscreenchange',syncFull);syncFull();
 }
