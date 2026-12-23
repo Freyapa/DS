@@ -1,3 +1,4 @@
+import {BroadcastSessions} from './broadcast.js';
 import {FrameMeter} from './rtc.js';
 import {qualityProfile,applyVideoQuality,RateMeter,limitationLabel} from './quality.js';
 const $=id=>document.getElementById(id);
@@ -5,6 +6,8 @@ const route=['host','viewer','test'].includes(location.pathname.slice(1))?locati
 $(route).hidden=false;
 let stream=null, peer=null, call=null, channel=null, active=false, deadline=null, quality=null;
 const meter=new FrameMeter(),rates=new RateMeter();
+const hostRates=new WeakMap();
+const sessions=new BroadcastSessions(count=>{if(route==='host'&&active)label(count ? 'กำลังแชร์ · ผู้ชม '+count+' คน' : 'รอผู้ชม');});
 const iceServers=[{urls:'stun:stun.l.google.com:19302'}];
 function label(text){if(route==='host')$('status').textContent=text;else if(route==='viewer')$('viewerStatus').textContent=text;}
 function closeMedia(){
@@ -14,6 +17,7 @@ function closeMedia(){
 }
 function closePeer(){
  clearTimeout(deadline);
+ sessions.closeAll();
  closeMedia();
  const p=peer;peer=null;
  if(p&&!p.destroyed)p.destroy();
@@ -60,7 +64,7 @@ function tuneVideo(c){
  if(!pc||!quality)return;
  let applying=false;
  const apply=async()=>{
-  if(call!==c||applying)return;
+  if((route==='host'?!sessions.hasCall(c):call!==c)||applying)return;
   applying=true;
   try{await applyVideoQuality(pc,quality);}finally{applying=false;}
  };
@@ -90,17 +94,12 @@ if(route==='host'){
     $('viewerLink').href=url;$('viewerLink').textContent=url;$('invite').hidden=false;label('รอผู้ชม');
    });
    p.on('connection',c=>{
-    if(!active||channel||call){c.close();return;}
-    channel=c;
-    c.on('open',()=>{
-     if(!active||channel!==c||!stream)return;
-     const media=p.call(c.peer,stream);
-     if(!media){closeMedia();label('เชื่อมต่อผู้ชมไม่สำเร็จ');return;}
-     call=media;watchCall(media);tuneVideo(media);
-     label('กำลังเชื่อมต่อผู้ชม');
+    if(!active||!stream){c.close();return;}
+    sessions.add(c,id=>{
+     const media=p.call(id,stream);
+     if(media)tuneVideo(media);
+     return media;
     });
-    c.on('close',()=>{if(channel===c){closeMedia();if(active)label('ผู้ชมออกแล้ว รอผู้ชม');}});
-    c.on('error',()=>{if(channel===c){closeMedia();label('เชื่อมต่อผู้ชมไม่สำเร็จ');}});
    });
   }catch{stopHost();label('เริ่มแชร์ไม่ได้หรือยกเลิกการเลือกจอ');}
  };
@@ -137,6 +136,21 @@ if(route==='viewer'){
  $('fullscreen').onclick=()=>{if(document.fullscreenElement)document.exitFullscreen();else if($('stage').requestFullscreen)$('stage').requestFullscreen().catch(()=>{});else $('remote').webkitEnterFullscreen?.();};
 }
 setInterval(async()=>{
+ if(route==='host'){
+  let total=0,hasRate=false,video=null;
+  for(const c of sessions.calls()){
+   try{
+    const report=await c.peerConnection?.getStats();
+    if(!report)continue;
+    let rate=hostRates.get(c);if(!rate){rate=new RateMeter();hostRates.set(c,rate);}
+    report.forEach(v=>{if(v.type==='outbound-rtp'&&(v.kind||v.mediaType)==='video'){
+     video=video||v;const n=rate.sample(v,'bytesSent');if(n!==null){total+=n;hasRate=true;}
+    }});
+   }catch{}
+  }
+  if($('hostStats'))$('hostStats').textContent=active ? 'ผู้ชม '+sessions.calls().length+' คน'+(video?' · '+(video.frameWidth||'–')+' × '+(video.frameHeight||'–')+' · '+(video.framesPerSecond??'–')+' FPS':'')+(hasRate?' · '+total.toFixed(1)+' Mbps':'') : '';
+  return;
+ }
  const pc=call?.peerConnection;
  if(!pc)return;
  try{
