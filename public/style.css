@@ -107,3 +107,9 @@ pre{white-space:pre-wrap;overflow-wrap:anywhere;font:14px/1.6 system-ui,Tahoma,s
 #home .hero-illustration{width:100%;max-width:none;max-height:none}
 .home-actions{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:12px}
 @media(max-width:480px){#home{gap:16px}#home .hero-art{border-radius:18px}.home-actions{gap:8px}.home-actions .btn{padding:10px 13px}#home .art-caption{bottom:8px;left:9px;font-size:10px}}
+
+#stage.mini-player{position:fixed;right:12px;bottom:12px;width:min(360px,calc(100vw - 24px));z-index:20;box-shadow:0 12px 40px #0009}
+#stage.mini-player .stage-controls{bottom:5px;right:5px;gap:4px}
+#stage.mini-player .btn{min-height:30px;padding:4px 8px;font-size:12px}
+#miniSpacer{aspect-ratio:16/9}
+@media(max-width:600px){.stage-controls{bottom:6px;right:6px;gap:5px}.stage-controls .btn{padding:6px 8px;min-height:32px;font-size:12px}.stage-controls .icon{width:16px;height:16px}}

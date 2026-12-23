@@ -2,11 +2,11 @@
 <html lang="th">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#0c101b">
+<meta name="theme-color" content="#0c101b"><link rel="manifest" href="/manifest.webmanifest"><link rel="apple-touch-icon" href="/icons/app-192.png"><meta name="apple-mobile-web-app-capable" content="yes">
 <title>Share Display — แชร์หน้าจอสด</title>
 <link rel="stylesheet" href="/style.css">
 <script src="/vendor/peerjs.min.js"></script>
-<script type="module" src="/app.js"></script>
+<script type="module" src="/app.js"></script><script type="module" src="/pwa.js"></script>
 <script type="module" src="/ui.js"></script>
 </head>
 <body>
@@ -56,9 +56,10 @@
 <div id="stage" class="viewer-stage">
 <video id="remote" autoplay playsinline muted></video>
 <div id="placeholder" class="stage-placeholder"><span class="empty-icon"><svg class="icon " aria-hidden="true"><use href="#i-screen"></use></svg></span><span>รอภาพสดจากผู้แชร์</span></div>
-<div class="stage-controls"><button class="btn glass" id="mute"><svg class="icon " aria-hidden="true"><use href="#i-volume"></use></svg> <span>เปิดเสียง</span></button><button class="btn glass" id="fullscreen"><svg class="icon " aria-hidden="true"><use href="#i-expand"></use></svg> <span>เต็มจอ</span></button></div>
+<div class="stage-controls"><button class="btn glass" id="mute"><svg class="icon " aria-hidden="true"><use href="#i-volume"></use></svg> <span>เปิดเสียง</span></button><button class="btn glass" id="fullscreen"><svg class="icon " aria-hidden="true"><use href="#i-expand"></use></svg> <span>เต็มจอ</span></button><button class="btn glass" id="mini" aria-pressed="false" disabled>จอเล็ก</button></div>
 </div>
-<p id="stats" class="readout"></p><button class="btn secondary" id="retryViewer" hidden>ลองเชื่อมต่อใหม่</button>
+<div id="miniSpacer" hidden></div>
+<p id="stats" class="readout"></p><button class="btn secondary" id="installApp" hidden>ติดตั้งเว็บแอป</button><p class="readout" id="installHelp" hidden>บน iPhone หรือ iPad ให้กดแชร์ แล้วเลือกเพิ่มไปยังหน้าจอโฮม</p><button class="btn secondary" id="retryViewer" hidden>ลองเชื่อมต่อใหม่</button>
 </section>
 <section id="test" hidden>
 <div class="page-heading"><div><div class="eyebrow"><span class="eyebrow-line"></span> PERFORMANCE</div><h1>ทดสอบ FPS</h1><p class="subhead">วัด WebRTC ด้วยภาพจำลอง 20 วินาทีในเบราว์เซอร์นี้</p></div></div>
